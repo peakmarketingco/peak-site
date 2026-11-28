@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بيك للتسويق — المسألة دايمًا أرقام</title>
+<meta name="description" content="بيك للتسويق. تسع سنين شغل على النمو في مصر والخليج وألمانيا. إحنا مش بنبيع باكدجات؛ إحنا بنبني طرق.">
+<style>
+:root{
+  --ink:#101010; --panel:#131313; --signal:#f83000; --ember:#803020;
+  --paper:#ffffff; --muted:#a5a5a5; --line:rgba(255,255,255,.10);
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--ink);color:var(--paper);
+  font-family:"Helvetica Neue",Helvetica,Arial,"Segoe UI",system-ui,sans-serif;
+  line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+#stars{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+.glow{position:fixed;inset:0;z-index:1;pointer-events:none;background:
+  radial-gradient(64% 46% at 50% 108%, rgba(248,48,0,.30), rgba(128,48,32,.13) 44%, transparent 72%),
+  radial-gradient(44% 38% at 6% 94%, rgba(128,48,32,.24), transparent 70%),
+  radial-gradient(60% 50% at 88% -12%, rgba(28,42,86,.38), transparent 72%),
+  radial-gradient(46% 38% at 16% 26%, rgba(58,30,78,.20), transparent 72%);
+  mix-blend-mode:screen}
+.grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>")}
+header,main,footer{position:relative;z-index:3}
+
+/* head */
+.site-head{display:flex;align-items:center;justify-content:space-between;gap:24px;
+  padding:22px clamp(20px,5vw,56px);border-bottom:1px solid var(--line);
+  backdrop-filter:blur(2px)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--paper);text-decoration:none}
+.mark{width:auto;height:24px;display:block}
+.brand-word{text-transform:uppercase;font-weight:800;letter-spacing:.22em;font-size:.9rem}
+.site-nav{display:flex;gap:26px}
+.site-nav a,.lang,.foot-links a{color:var(--muted);text-decoration:none;text-transform:uppercase;
+  font-size:.7rem;letter-spacing:.18em;transition:color .18s}
+.site-nav a:hover,.lang:hover,.foot-links a:hover{color:var(--paper)}
+.lang{border:1px solid var(--line);padding:7px 12px;letter-spacing:.1em}
+
+/* hero */
+.hero{max-width:var(--max);margin:0 auto;padding:clamp(56px,11vh,132px) clamp(20px,5vw,56px) clamp(48px,9vh,104px)}
+.kicker{margin:0 0 26px;text-transform:uppercase;font-size:.72rem;letter-spacing:.24em;color:var(--muted)}
+.kicker span{color:#6f6f6f;margin-inline-start:14px}
+h1{margin:0 0 28px;font-size:clamp(2.9rem,8.4vw,6.2rem);line-height:.9;
+  letter-spacing:-.03em;text-transform:uppercase;font-weight:800}
+h1 em{font-style:normal;color:var(--signal)}
+.lede{margin:0 0 38px;max-width:44ch;font-size:clamp(1rem,1.5vw,1.18rem);
+  font-weight:300;color:#c6c6c6}
+.actions{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;padding:16px 26px;text-decoration:none;
+  text-transform:uppercase;font-size:.72rem;letter-spacing:.18em;font-weight:600;
+  border:1px solid transparent;transition:background .18s,border-color .18s,color .18s}
+.btn-signal{background:var(--signal);color:#fff}
+.btn-signal:hover{background:#d12a00}
+.btn-ghost{border-color:var(--line);color:var(--paper)}
+.btn-ghost:hover{border-color:rgba(255,255,255,.4)}
+
+/* stats */
+.stats{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:30px clamp(14px,2vw,26px);border-inline-end:1px solid var(--line)}
+.stat:last-child{border-inline-end:0}
+.stat strong{display:block;white-space:nowrap;font-size:clamp(1.9rem,3.6vw,2.9rem);font-weight:800;letter-spacing:-.02em;line-height:1}
+.stat .pct{display:inline;margin:0;color:var(--signal);font-size:.5em;vertical-align:super;letter-spacing:0}
+.stat > span{display:block;margin-top:10px;font-size:.68rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--muted)}
+
+/* blocks */
+.block{max-width:var(--max);margin:0 auto;padding:clamp(48px,7vw,90px) clamp(20px,5vw,56px)}
+h2{display:flex;align-items:baseline;gap:16px;margin:0 0 16px;font-size:clamp(1.4rem,2.8vw,2.2rem);
+  text-transform:uppercase;letter-spacing:-.01em;font-weight:800}
+h2 .num{font-size:.66rem;letter-spacing:.2em;color:var(--signal);font-weight:500}
+.intro{margin:0 0 8px;max-width:56ch;color:#b3b3b3;font-weight:300}
+h3{font-size:.95rem;text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px}
+
+.cards{list-style:none;margin:38px 0 0;padding:0;display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:1px}
+.cards li{background:var(--panel);padding:24px 22px;box-shadow:0 0 0 1px var(--line)}
+.cards p{margin:0;font-size:.9rem;color:#a3a3a3;font-weight:300}
+
+.values-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:clamp(24px,3vw,44px);margin-top:34px}
+.values-grid h3{padding-inline-start:18px;position:relative}
+.values-grid h3::before{content:"";position:absolute;inset-inline-start:0;top:.35em;
+  width:8px;height:8px;background:var(--signal)}
+.values-grid p{margin:0;color:#a3a3a3;font-weight:300;font-size:.95rem}
+
+.work-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;
+  background:var(--line);border:1px solid var(--line);margin-top:38px}
+.case{background:var(--panel);padding:30px 26px}
+.case-tag{margin:0 0 12px;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--signal)}
+.case h3{margin:0 0 14px;font-size:1.15rem;letter-spacing:0;text-transform:none}
+.case-line{margin:0;font-size:.95rem;color:#b8b8b8;font-weight:300}
+.case-line strong{color:var(--paper);font-weight:700}
+.case-note{margin:18px 0 0;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:#757575}
+.roster{margin:28px 0 0;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#8a8a8a}
+
+.sector-list{list-style:none;margin:34px 0 0;padding:0;display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 clamp(20px,4vw,50px)}
+.sector-list li{display:flex;align-items:center;min-height:58px;padding:0;border-top:1px solid var(--line);
+  font-size:.92rem;color:#c9c9c9;font-weight:300}
+
+.steps{list-style:none;counter-reset:s;margin:34px 0 0;padding:0;display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:clamp(20px,3vw,40px)}
+.steps li{counter-increment:s;border-top:1px solid var(--line);padding-top:18px}
+.steps li::before{content:"0" counter(s);display:block;font-size:.66rem;letter-spacing:.2em;
+  color:var(--signal);margin-bottom:10px}
+.step-k{display:block;text-transform:uppercase;font-size:.72rem;letter-spacing:.16em;
+  color:var(--paper);margin-bottom:8px}
+.steps p{margin:0;color:#a3a3a3;font-weight:300;font-size:.93rem}
+
+.contact{border-top:1px solid var(--line)}
+.contact h2{font-size:clamp(1.6rem,3.6vw,2.8rem)}
+.contact .intro{margin-bottom:34px}
+.contact .actions{margin-bottom:6px}
+.tel{margin:22px 0 0;font-size:.8rem;letter-spacing:.08em}
+.tel a{color:var(--muted);text-decoration:none}
+
+.site-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
+  padding:26px clamp(20px,5vw,56px);border-top:1px solid var(--line)}
+.foot-left{display:flex;align-items:center;gap:14px}
+.copy{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#6f6f6f}
+.foot-links{display:flex;gap:22px}
+
+@media (max-width:720px){
+  .site-head{flex-wrap:wrap;gap:10px}
+  .site-nav{order:3;width:100%;gap:20px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+  .site-nav a{white-space:nowrap;font-size:.66rem}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat{border-bottom:1px solid var(--line)}
+  .stat:nth-child(2n){border-inline-end:0}
+  .stat:nth-last-child(-n+2){border-bottom:0}
+  .hero{min-height:auto}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="glow" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="site-head">
+  <a class="brand" href="#top" aria-label="بيك للتسويق">
+    <img class="mark" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEEAAABACAYAAABFqxrgAAACSElEQVR4nO3aP27UQBTH8c9LtgCBAEHDDWhzAnoqSo7ARTgFEmegQYiClpKCEoRoEEJAkYCiIJLsPgrbmyV/SDZZazfy+0mr0axnnsff95vx2HJkZhq41pY9gFVQQVAQUBBQEFAQUBBQEFAQUBBQEFAQUBBQEFAQUBBQEFAQUBBQEFAQUBBQEFAQUBBQEFAQUBBQEFAQUBBQEFAQYFIQWBsyhO4zpTdDhjBpy5ejpQ5jOZpoXDBu61eHCKFz/3pbXhkShETgLb7O1N/FgL5jHGuy/yAiXs0euCxOSAeZizn7TmbKwLXMXNdc+z7yskA4z8V3WjtcRsQ4MyMixqy+E7rs/8J3XMfdM/SZ1WfsOpgOP4+0y9XWXls+y8zIzEdtfX+OGBtt3/XMPNZNfTvhootutxZkRGRmTmb/O6H9pn/XkN2ub0QcO56+IZx3Hndab2N0WVzr6ifE3saGxvKhAbHTOSCbdeAIiD4hpGYuXkT7mjF22Rzjj4P5PXuuwA62ImJ7npP0sU+YaDL2CfcXFHMnIjYz8ypu/6dd4puD26KTpsCs+nTCXkR8WWTAiPiNhcakXwiRmYt6Su0WxtP2C3mWzB9WrwtjRExObzVXvJPuChfSkN8nTFUQFAQUBDQQ9tvfYDWy+k+SvWuEJ5ot6GPc0LhjUNNkuvHIzC3cXEDMbtv8ISLuLSBe7xpl5kjjhKe4hYe4owE0KEdMlZkfz/kCpNO4Ld8v+1rOqmmmM7NzxQs8x4/u0DIGthLKzNdtRud5lXUpnfAXWzkPYLZ0Md4AAAAASUVORK5CYII=" alt="" width="24" height="24">
+    <span class="brand-word">Peak</span>
+  </a>
+  <nav class="site-nav" aria-label="أقسام">
+    <a href="#work">الأعمال</a>
+    <a href="#services">الخدمات</a>
+    <a href="#sectors">القطاعات</a>
+    <a href="#contact">تواصل</a>
+  </nav>
+  <a class="lang" href="index.html" lang="en" hreflang="en">EN</a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <p class="kicker">بيك للتسويق <span>مصر · الخليج · ألمانيا</span></p>
+    <h1>المسألة<br>دايمًا<br><em>أرقام.</em></h1>
+    <p class="lede">إحنا مش بنبيع باكدجات؛ إحنا بنبني طرق. أنت تحدد الوجهة، وإحنا نخلي الأرقام تتكلم.</p>
+    <div class="actions">
+      <a class="btn btn-signal" href="mailto:info@peak-b2b.com?subject=%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%AC%D8%AF%D9%8A%D8%AF">ابدأ مشروعك</a>
+      <a class="btn btn-ghost" href="#work">شوف الأعمال</a>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="أرقام سريعة">
+    <div class="stat"><strong>9</strong><span>سنين في السوق</span></div>
+    <div class="stat"><strong>3</strong><span>أسواق: مصر، الخليج، ألمانيا</span></div>
+    <div class="stat"><strong>15</strong><span>قطاع</span></div>
+    <div class="stat"><strong>600<span class="pct">%+</span></strong><span>أفضل نمو ربع سنوي في الإيرادات</span></div>
+  </section>
+
+  <section id="services" class="block">
+    <h2><span class="num">01</span>اللي بنعمله</h2>
+    <p class="intro">فريق واحد على الاستراتيجية والميديا والمحتوى والمنصات، عشان الأرقام تطلع من نظام واحد مش من خمس شركات.</p>
+    <ul class="cards">
+      <li><h3>استراتيجية النمو</h3><p>حلقة النمو ثلاث شهور: نختبر، نتأكد، ونكبّر اللي بيرجّع.</p></li>
+      <li><h3>شراء الميديا</h3><p>ميديا مدفوعة محسوبة على الإيراد، مش على المشاهدات.</p></li>
+      <li><h3>السوشيال ميديا</h3><p>نشر مستمر مبني على نظام قوالب تملكه العلامة.</p></li>
+      <li><h3>الهوية والبراندنج</h3><p>ماركات وأنظمة ودليل استخدام يعيش في السوق.</p></li>
+      <li><h3>الإنتاج الإعلامي</h3><p>فيديو وتصوير وموشن للحملات والفعاليات.</p></li>
+      <li><h3>الفعاليات والعلاقات العامة</h3><p>معارض وإطلاق منتجات وتغطية صحفية تحط العميل في الصورة.</p></li>
+      <li><h3>المواقع والسيو</h3><p>مواقع سريعة وظهور في البحث بيتراكم مع الوقت.</p></li>
+      <li><h3>أتمتة التسويق</h3><p>مسارات بتكمل شغل بعد ما الحملة تخلص.</p></li>
+      <li><h3>الإيميل والرسائل</h3><p>حملات متسلسلة على قوايم متأكدين منها.</p></li>
+      <li><h3>البيانات والتأهيل</h3><p>بيانات تواصل مستخرجة ومتحققة ومقسّمة قبل أول إرسال.</p></li>
+    </ul>
+  </section>
+
+  <section class="block values">
+    <h2><span class="num">02</span>اللي بنشتغل بيه</h2>
+    <div class="values-grid">
+      <div><h3>Fusion · التكامل</h3><p>بنؤمن بقوة التكامل، حيث التعاون بيطلع نتايج أكبر من مجموع الأجزاء.</p></div>
+      <div><h3>Dynamic · الحركة</h3><p>مرونة وابتكار، ونفضل نفكر لقدام عشان نوصل لنجاح بيفضل.</p></div>
+      <div><h3>Honor · الأمانة</h3><p>نزاهة ومسؤولية، ونعمل اللي صح في كل علاقة.</p></div>
+    </div>
+  </section>
+
+  <section id="work" class="block">
+    <h2><span class="num">03</span>الأعمال</h2>
+    <p class="intro">تلات ملفات من السجل. صفحات الكيس ستادي جاية.</p>
+    <div class="work-grid">
+      <article class="case">
+        <p class="case-tag">بنية تحتية ومياه</p>
+        <h3>Water Engineering Consultations</h3>
+        <p class="case-line"><strong>+600%</strong> نمو في الإيرادات الربع سنوية. مكتب واحد في مصر بقى أربع فروع في الشرق الأوسط.</p>
+        <p class="case-note">السعودية · عمان · ليبيا · مصر</p>
+      </article>
+      <article class="case">
+        <p class="case-tag">معمار وتصميم داخلي</p>
+        <h3>Archpix</h3>
+        <p class="case-line"><strong>230%</strong> نمو في مشاريع الإعلانات الواردة، لحد 150 مشروع في الشهر، و<strong>100%</strong> زيادة في ROAS قبل ما مرحلة الاختبار تخلص.</p>
+        <p class="case-note">دبي</p>
+      </article>
+      <article class="case">
+        <p class="case-tag">تصنيع</p>
+        <h3>Omega MBBR</h3>
+        <p class="case-line">تنظيم فعاليات وتغطية إعلامية في معارض المياه. خطوط الإنتاج الاتنين اشتغلوا بكامل طاقتهم لمدة سنة تقريبًا.</p>
+        <p class="case-note">Global Water Expo</p>
+      </article>
+    </div>
+    <p class="roster">كمان في السجل: Heliopolis Coffee · Dishes N' More · Remond Shades · Cupz · Gold EG · fresh freeze · arka</p>
+  </section>
+
+  <section id="sectors" class="block">
+    <h2><span class="num">04</span>القطاعات</h2>
+    <p class="intro">خمستاشر قطاع، طريقة واحدة.</p>
+    <ul class="sector-list">
+      <li>التطوير العقاري</li><li>البنية التحتية والمرافق</li><li>الاستشارات الهندسية</li>
+      <li>التصميم الداخلي</li><li>استشارات الإدارة والأعمال</li><li>الأمن والدفاع</li>
+      <li>معالجة المياه والبنية التحتية</li><li>المستشفيات والعيادات</li><li>التجارة الإلكترونية</li>
+      <li>الأزياء واللايف ستايل</li><li>الأغذية والمشروبات</li><li>الضيافة والسياحة</li>
+      <li>المنزل والمطبخ</li><li>تصنيع وتجميد الأغذية</li><li>التصنيع</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2><span class="num">05</span>إزاي بنشتغل</h2>
+    <ol class="steps">
+      <li><span class="step-k">الشهر الأول</span><p>كل القنوات تتبني وتشتغل: استراتيجية، كرياتيف، تتبع، قوايم.</p></li>
+      <li><span class="step-k">الشهر 2–3</span><p>متابعة وتحليل التفاعل على كل منصة، والقمع كله تحت الاختبار.</p></li>
+      <li><span class="step-k">بعد الشهر الثالث</span><p>محتوى متسلسل للقنوات اللي أداؤها ضعيف، وبعدها إعادة تقييم كاملة بعد تلات شهور.</p></li>
+    </ol>
+  </section>
+
+  <section id="contact" class="block contact">
+    <h2><span class="num">06</span>خلّي الأرقام تتكلم</h2>
+    <p class="intro">قول لنا الوجهة. إحنا نرسم الطريق.</p>
+    <div class="actions">
+      <a class="btn btn-signal" href="mailto:info@peak-b2b.com?subject=%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%AC%D8%AF%D9%8A%D8%AF">info@peak-b2b.com</a>
+      <a class="btn btn-ghost" href="https://wa.me/201550720300">واتساب +20 155 072 0300</a>
+    </div>
+    <p class="tel"><a href="tel:+201550720300">+20 155 072 0300</a></p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-left">
+    <span class="brand-word">Peak</span>
+    <span class="copy">© 2026 بيك للتسويق</span>
+  </div>
+  <div class="foot-links">
+    <a href="https://www.linkedin.com/company/peak-marketing-company" rel="noopener">LinkedIn</a>
+    <a href="https://www.instagram.com/peak.marketing.company/" rel="noopener">Instagram</a>
+    <a href="https://www.facebook.com/" rel="noopener">Facebook</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var canvas = document.getElementById('stars');
+  if (!canvas) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var small = window.innerWidth < 720;
+  var COUNT = small ? 2400 : 5200;
+
+  function draw2d() {
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = canvas.width = Math.floor(window.innerWidth * dpr);
+    var h = canvas.height = Math.floor(window.innerHeight * dpr);
+    ctx.clearRect(0, 0, w, h);
+    for (var i = 0; i < COUNT; i++) {
+      var x = Math.random() * w, y = Math.random() * h;
+      var r = (0.2 + Math.random() * 1.1) * dpr;
+      var a = 0.18 + Math.random() * 0.72;
+      var warm = Math.random();
+      ctx.fillStyle = warm > 0.84
+        ? 'rgba(255,198,142,' + a + ')'
+        : 'rgba(255,255,255,' + a + ')';
+      ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
+    }
+  }
+
+  var gl = null;
+  try {
+    gl = canvas.getContext('webgl', { antialias: false, alpha: true, depth: false, powerPreference: 'low-power' });
+  } catch (e) { gl = null; }
+  if (!gl) { draw2d(); return; }
+
+  var vs = [
+    'attribute vec2 a_pos;',
+    'attribute float a_size;',
+    'attribute float a_warm;',
+    'attribute float a_alpha;',
+    'uniform float u_time;',
+    'uniform vec2 u_par;',
+    'uniform float u_dpr;',
+    'varying float v_warm;',
+    'varying float v_alpha;',
+    'void main(){',
+    '  v_warm = a_warm; v_alpha = a_alpha;',
+    '  vec2 p = a_pos;',
+    '  p.x += sin(u_time * 0.05 + a_pos.y * 3.0) * 0.0022;',
+    '  p.y += cos(u_time * 0.04 + a_pos.x * 3.0) * 0.0022;',
+    '  p += u_par * (0.0035 + a_size * 0.0016);',
+    '  gl_Position = vec4(p, 0.0, 1.0);',
+    '  gl_PointSize = a_size * u_dpr;',
+    '}'
+  ].join('\n');
+
+  var fs = [
+    'precision mediump float;',
+    'varying float v_warm;',
+    'varying float v_alpha;',
+    'void main(){',
+    '  vec2 c = gl_PointCoord - 0.5;',
+    '  float d = length(c);',
+    '  float a = smoothstep(0.5, 0.0, d);',
+    '  a = pow(a, 1.7) * v_alpha;',
+    '  vec3 cool = vec3(0.87, 0.91, 1.0);',
+    '  vec3 warm = vec3(1.0, 0.80, 0.57);',
+    '  gl_FragColor = vec4(mix(cool, warm, v_warm), a);',
+    '}'
+  ].join('\n');
+
+  function sh(type, src) {
+    var s = gl.createShader(type);
+    gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { return null; }
+    return s;
+  }
+  var v = sh(gl.VERTEX_SHADER, vs), f = sh(gl.FRAGMENT_SHADER, fs);
+  if (!v || !f) { draw2d(); return; }
+  var prog = gl.createProgram();
+  gl.attachShader(prog, v); gl.attachShader(prog, f); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { draw2d(); return; }
+  gl.useProgram(prog);
+
+  var pos = new Float32Array(COUNT * 2);
+  var size = new Float32Array(COUNT);
+  var warm = new Float32Array(COUNT);
+  var alpha = new Float32Array(COUNT);
+  for (var i = 0; i < COUNT; i++) {
+    pos[i * 2] = Math.random() * 2 - 1;
+    pos[i * 2 + 1] = Math.random() * 2 - 1;
+    var m = Math.random();
+    size[i] = 0.7 + Math.pow(m, 6) * 2.6;
+    warm[i] = Math.random() > 0.86 ? 0.35 + Math.random() * 0.65 : Math.random() * 0.22;
+    alpha[i] = 0.22 + Math.pow(Math.random(), 2.0) * 0.78;
+    if (Math.random() > 0.985) { alpha[i] = 1; size[i] = 3.4; }
+  }
+
+  function buffer(data, name, n) {
+    var b = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(prog, name);
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, n, gl.FLOAT, false, 0, 0);
+  }
+  buffer(pos, 'a_pos', 2);
+  buffer(size, 'a_size', 1);
+  buffer(warm, 'a_warm', 1);
+  buffer(alpha, 'a_alpha', 1);
+
+  var uTime = gl.getUniformLocation(prog, 'u_time');
+  var uPar = gl.getUniformLocation(prog, 'u_par');
+  var uDpr = gl.getUniformLocation(prog, 'u_dpr');
+
+  var dpr = 1, tx = 0, ty = 0, cx = 0, cy = 0;
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform1f(uDpr, dpr);
+  }
+  window.addEventListener('resize', resize, { passive: true });
+  resize();
+
+  window.addEventListener('pointermove', function (e) {
+    tx = (e.clientX / window.innerWidth - 0.5) * 2;
+    ty = (e.clientY / window.innerHeight - 0.5) * 2;
+  }, { passive: true });
+
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+
+  function frame(t) {
+    cx += (tx - cx) * 0.045;
+    cy += (ty - cy) * 0.045;
+    var scrollShift = (window.scrollY / Math.max(1, document.body.scrollHeight)) * 0.06;
+    gl.uniform1f(uTime, t * 0.001);
+    gl.uniform2f(uPar, cx, -cy + scrollShift);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.POINTS, 0, COUNT);
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  if (reduce) { frame(0); } else { requestAnimationFrame(frame); }
+})();
+
+</script>
+</body>
+</html>
