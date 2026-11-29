@@ -506,3 +506,4 @@ h1.xl,h1.xl.big{max-width:none;font-size:clamp(34px,9.6vw,52px)}
 .hero:not(.hero-home) .hero-grid{grid-template-columns:1fr}
 .hero:not(.hero-home) h1.xl{max-width:20ch}
 .stats{width:min(100% - 2*var(--pad),var(--max));margin-inline:auto;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.hero:not(.hero-home)+.sec{padding-top:clamp(8px,2vw,24px)}
